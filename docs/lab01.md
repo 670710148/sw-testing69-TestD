@@ -44,11 +44,16 @@ outage](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
 
 ## 4 หลุดจากขั้นไหนของ V-Model
 
-รอเขียน
+จากเหตุการณ์ Facebook Global Outage (2021) พบข้อบกพร่องที่เกี่ยวข้องกับขั้นตอน Module Design และ Coding เนื่องจาก Audit Tool มี Bug ทำให้ไม่สามารถตรวจจับคำสั่ง Network Configuration ที่ผิดพลาดได้ นอกจากนี้ ยังเกี่ยวข้องกับ System Design และ Architecture Design เนื่องจากระบบเครือข่ายขาดการป้องกันความผิดพลาดและช่องทางสำรองที่เพียงพอ ส่งผลให้การเปลี่ยนแปลงเพียงครั้งเดียวกระทบต่อบริการทั่วโลก
+ดังนั้น ควรปรับปรุงระบบตรวจสอบคำสั่งและระบบสำรอง เพื่อป้องกันไม่ให้เกิดเหตุการณ์ลักษณะนี้อีก
 
 ## 5 การทดสอบระดับใดควรจับได้
 
-รอเขียน
+- **Unit Testing**: ทดสอบตัว **Audit Tool** (ระบบตรวจสอบคำสั่งเครือข่าย) ด้วยคำสั่งจำลองที่ทำให้ความจุ Backbone ลดลงถึงเกณฑ์วิกฤตหรือตัดการเชื่อมต่อทั้งหมด ผลที่ถูกต้องคือ Audit Tool ต้องตรวจพบและบล็อกคำสั่งทันที ไม่ปล่อยผ่านจากบั๊กในตรรกะการตรวจสอบ
+- **Integration Testing**: ทดสอบการทำงานร่วมกันระหว่าง **ระบบปรับแต่งค่า Backbone, Audit Tool และกลไกถอน BGP ของ DNS** ในสภาพแวดล้อมจำลอง (Staging/Lab) เพื่อดูผลกระทบลูกโซ่เมื่อ Data Center ขาดการติดต่อ รวมถึงทดสอบว่าระบบเข้าถึงฉุกเฉิน (**Out-of-band Access**) ยังเชื่อมต่อแยกอิสระได้จริงเมื่อเครือข่ายหลักล่ม
+- **System Testing**: ทดสอบการปล่อยคำสั่งบำรุงรักษาแบบทยอยทำทีละส่วน (**Canary / Staged Rollout**) โดยรันกับ Router หรือ Data Center กลุ่มเล็กก่อน หากพบการขาดการเชื่อมต่อหรือ BGP ถูกถอน ระบบต้องหยุดกระจายคำสั่งและ Rollback อัตโนมัติได้ทัน
+
+แหล่งอ้างอิง: Meta Engineering (2021)
 
 ## แหล่งอ้างอิง
 
@@ -57,9 +62,6 @@ https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
 
 - Cloudflare. (2021). Understanding how Facebook disappeared from the Internet. เผยแพร่วันที่ 4 ตุลาคม 2021.
 https://blog.cloudflare.com/october-2021-facebook-outage/
-
-- Reuters (2021) – รายงานเหตุการณ์ ผลกระทบต่อผู้ใช้งาน และราคาหุ้น
-https://www.investing.com/news/economy/facebook-instagram-whatsapp-hit-by-global-outage-2477382 เผยแพร่วันที่ 4 ตุลาคม 2021
 
 ## การใช้ AI
 
