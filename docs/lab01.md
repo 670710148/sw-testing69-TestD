@@ -21,8 +21,6 @@
 
 ## 3 Error, Defect และ Failure
 
-### ความสัมพันธ์ของเหตุการณ์
-
 **Error → Defect → Failure**
 
 -   **Error:** วิศวกรดำเนินการบำรุงรักษาระบบเครือข่ายผิดพลาด
@@ -62,6 +60,10 @@ https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
 
 - Cloudflare. (2021). Understanding how Facebook disappeared from the Internet. เผยแพร่วันที่ 4 ตุลาคม 2021.
 https://blog.cloudflare.com/october-2021-facebook-outage/
+
+- Reuters (2021) – รายงานเหตุการณ์ ผลกระทบต่อผู้ใช้งาน และราคาหุ้น
+https://www.investing.com/news/economy/facebook-instagram-whatsapp-hit-by-global-outage-2477382 เผยแพร่วันที่ 4 ตุลาคม 2021
+
 
 ## การใช้ AI
 
